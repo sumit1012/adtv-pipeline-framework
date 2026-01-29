@@ -1,0 +1,61 @@
+# ADTV Pipeline Configuration - Demo (3 Tickers, Recent Data)
+# This configuration uses a shorter, more recent date range for reliable demos.
+
+pipeline:
+  name: "adtv_demo"
+  version: "1.0.0"
+
+# Small universe for fast demo
+universe:
+  tickers:
+    - AAPL
+    - MSFT
+    - GOOGL
+
+# Recent date range (more reliable for yfinance)
+date_range:
+  start_date: "2024-06-01"
+  end_date: "2024-12-31"
+
+# Standard ADTV parameters
+adtv:
+  rolling_windows:
+    - 20
+    - 60
+  min_periods: 10
+
+# Use yfinance (production adapter)
+data_source:
+  primary: "yfinance"
+  cache_enabled: true
+  cache_ttl_hours: 24
+
+# Enable all QC checks
+qc:
+  checks:
+    missing_volume: true
+    zero_volume: true
+    spike_detection: true
+    stale_data: false
+
+  thresholds:
+    spike_std_multiplier: 3.0
+    max_missing_pct: 10.0
+    spike_lookback: 20
+
+  # Flag everything (safest default)
+  remediation:
+    missing_volume: "flag"
+    zero_volume: "flag"
+    spike: "flag"
+
+# Output configuration
+output:
+  base_path: "./outputs"
+  format: "parquet"
+  compression: "snappy"
+  create_duckdb: true
+
+logging:
+  level: "INFO"
+  log_to_file: true

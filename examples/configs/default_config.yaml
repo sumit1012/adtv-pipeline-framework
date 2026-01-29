@@ -1,0 +1,76 @@
+# ADTV Pipeline Configuration - Default (10 Tickers, 1 Year)
+# This is the recommended configuration for a production demo.
+
+pipeline:
+  name: "adtv_daily_run"
+  version: "1.0.0"
+
+# Instrument Universe
+# Define the tickers to process. These should be valid symbols
+# supported by the data source (yfinance for US stocks).
+universe:
+  tickers:
+    - AAPL    # Apple Inc.
+    - MSFT    # Microsoft Corporation
+    - GOOGL   # Alphabet Inc. (Google)
+    - AMZN    # Amazon.com Inc.
+    - META    # Meta Platforms Inc.
+    - NVDA    # NVIDIA Corporation
+    - TSLA    # Tesla Inc.
+    - JPM     # JPMorgan Chase & Co.
+    - V       # Visa Inc.
+    - JNJ     # Johnson & Johnson
+
+# Date Range
+# start_date: First date to fetch (inclusive)
+# end_date: Last date to fetch (inclusive), or "today" for current date
+date_range:
+  start_date: "2024-01-01"
+  end_date: "today"  # Use "today" to always fetch up to current date
+
+# ADTV Calculation Parameters
+adtv:
+  rolling_windows:
+    - 20   # ~1 month (standard short-term ADTV)
+    - 60   # ~3 months (standard medium-term ADTV)
+  min_periods: 10  # Minimum observations for valid ADTV calculation
+
+# Data Source Configuration
+data_source:
+  primary: "yfinance"  # Options: yfinance, stooq (stub)
+  cache_enabled: true   # Cache data locally (recommended)
+  cache_ttl_hours: 24   # Cache expiry in hours
+
+# Quality Control Configuration
+qc:
+  # Which checks to run
+  checks:
+    missing_volume: true   # Flag NaN volume values
+    zero_volume: true      # Flag zero volume days
+    spike_detection: true  # Flag volume outliers
+    stale_data: false      # OPTIONAL: not fully implemented
+
+  # Thresholds for checks
+  thresholds:
+    spike_std_multiplier: 3.0  # Flag volume > 3 std from rolling mean
+    max_missing_pct: 10.0      # Warn if > 10% missing data per ticker
+    spike_lookback: 20         # Rolling window for spike detection
+
+  # Remediation rules
+  # Options: flag (keep data), drop (remove rows), interpolate, cap
+  remediation:
+    missing_volume: "flag"  # Keep data, preserve QC flag
+    zero_volume: "flag"     # Keep data, preserve QC flag
+    spike: "flag"           # Keep data, preserve QC flag
+
+# Output Configuration
+output:
+  base_path: "./outputs"      # Directory for output files
+  format: "parquet"           # Output format (only parquet supported)
+  compression: "snappy"       # Compression: snappy, gzip, none
+  create_duckdb: true         # Create DuckDB database for SQL queries
+
+# Logging Configuration
+logging:
+  level: "INFO"          # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true      # Also write logs to file in output directory

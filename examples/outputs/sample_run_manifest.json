@@ -1,0 +1,31 @@
+{
+  "manifest_version": "1.0",
+  "pipeline_version": "0.1.0",
+  "run_dir": "examples/outputs",
+  "created_at": "2024-12-31T23:59:59Z",
+  "config_path": "examples/configs/demo_config.yaml",
+  "outputs": {
+    "adtv_timeseries": {
+      "path": "sample_adtv_timeseries.parquet",
+      "row_count": 456
+    },
+    "qc_flags": {
+      "path": "sample_qc_flags.parquet",
+      "row_count": 456
+    },
+    "qc_summary": {
+      "path": "sample_qc_summary.parquet",
+      "row_count": 3
+    },
+    "adtv_summary": {
+      "path": "sample_adtv_summary.parquet",
+      "row_count": 3
+    }
+  },
+  "metrics": {
+    "total_time_seconds": 15.42,
+    "rows_fetched": 456,
+    "tickers_processed": 3,
+    "qc_issues_flagged": 2
+  }
+}

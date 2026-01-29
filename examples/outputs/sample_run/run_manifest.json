@@ -1,0 +1,49 @@
+{
+  "manifest_version": "1.0",
+  "pipeline_version": "0.1.0",
+  "run_dir": "outputs/run_20260129_111900",
+  "created_at": "2026-01-29T16:19:00.419009Z",
+  "config_path": "examples/configs/minimal_config.yaml",
+  "config_hash": "68e77b6e73a9fe770d3aa70114f50cb3015cd91f24239923ff49e5ed30e5993f",
+  "outputs": {
+    "adtv_timeseries": {
+      "path": "adtv_timeseries.parquet",
+      "hash": "3e442fded2f248d831e7a1a60eed9208f9fc400a308c06adda32cf50ad3cc847",
+      "size_bytes": 69251,
+      "row_count": 999
+    },
+    "qc_flags": {
+      "path": "qc_flags.parquet",
+      "hash": "9af5862e1a2e200a814d347c6d4756f7c4a2019977a93e8f5a03c071e2b9f7c0",
+      "size_bytes": 8563,
+      "row_count": 999
+    },
+    "qc_summary": {
+      "path": "qc_summary.parquet",
+      "hash": "4efcbc785384617646399d7d6e26a025e7464be7179587964a293334bf6f43cd",
+      "size_bytes": 8108,
+      "row_count": 3
+    },
+    "adtv_summary": {
+      "path": "adtv_summary.parquet",
+      "hash": "1b4a475ba61459f2df063f05a2f7ac0855cd5b8fa23833d043df390cb3490996",
+      "size_bytes": 7794,
+      "row_count": 3
+    }
+  },
+  "metrics": {
+    "fetch_time_seconds": 1.82,
+    "rows_fetched": 999,
+    "tickers_fetched": 3,
+    "qc_time_seconds": 0.01,
+    "rows_after_qc": 999,
+    "qc_issues_flagged": 24,
+    "compute_time_seconds": 0.0,
+    "store_time_seconds": 0.04,
+    "files_written": 4,
+    "duckdb_created": true,
+    "duckdb_path": "analytics.duckdb",
+    "total_time_seconds": 1.96,
+    "tickers_processed": 3
+  }
+}

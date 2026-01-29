@@ -1,0 +1,27 @@
+# ADTV Pipeline - Production Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core data processing
+pandas>=2.0.0,<3.0.0
+numpy>=1.24.0,<2.0.0
+
+# Market data source
+yfinance>=0.2.40
+
+# Storage
+duckdb>=1.0.0
+pyarrow>=15.0.0
+
+# Configuration
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pyyaml>=6.0.0
+
+# CLI
+typer>=0.12.0
+rich>=13.0.0
+
+# Development (optional - install with pip install -e ".[dev]")
+# pytest>=8.0.0
+# pytest-cov>=4.0.0
+# ruff>=0.4.0
